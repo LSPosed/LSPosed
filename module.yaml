@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/KernelSU-Modules/tools/main/schemas/module.schema.json
+schemaVersion: 1
+id: zygisk_lsposed
+name: LSPosed
+summary: A Zygisk module providing an ART hooking framework powered by LSPlant, supporting Modern Xposed API (libxposed) and legacy Xposed API.
+description: README.md
+license: Proprietary
+homepage: https://github.com/LSPosed/LSPosed
+support: https://github.com/LSPosed/LSPosed/issues
+tags:
+  - xposed
+  - zygisk
+icon: icon.png
+metamodule: false
+kind: module
+authors:
+  - name: LSPosed Developers
+    url: https://github.com/LSPosed
+compatibility:
+  androidMinApi: 28
+  architectures:
+    - arm64-v8a
+    - armeabi-v7a
+    - x86_64
+    - riscv64
+release:
+  assetPattern: "LSPosed-v*-release.zip"
