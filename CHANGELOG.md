@@ -44,6 +44,7 @@ Dates are shown in UTC+8.
 - Optimized page transition animations and floating bottom bar interactions, and added support for remembering the expanded state of the side navigation bar.
 - Improved file selection compatibility when restoring backups.
 - Optimized package compression and updated multilingual copy.
+- Improved compatibility with other Dobby-based hooks on the same function.
 
 ### Fixed
 - Fixed a series of UI issues.
@@ -53,6 +54,7 @@ Dates are shown in UTC+8.
 - Fixed conflicts when some modules coexist, as well as possible failures or crashes during module runtime.
 - Fixed long log processing errors and compatibility issues when extracting some packages.
 - Fixed failures in widening conversions for some primitive types when writing fields with `XposedHelpers`, including `char` to `int`, `long` to `float`, and similar cases.
+- Fixed incomplete results from `getModuleApplicationInfo()`.
 
 ## v2.2.0 (2026-08-30)
 
@@ -166,6 +168,7 @@ Dates are shown in UTC+8.
 - Updated LSPlant to fix various injection and hooking issues.
 - Updated MIUIX to address known issues.
 - Optimized memory usage during manager startup and repository loading for low-RAM devices.
+- Delivered the Xposed service immediately after a module is installed, without waiting for an update notification.
 
 ### Fixed
 - Fixed incorrect "install to user" behavior in the new manager.
@@ -175,6 +178,7 @@ Dates are shown in UTC+8.
 - Fixed excessive memory usage during manager startup and repository loading.
 - Fixed search results being obscured by the bottom bar (window inset handling).
 - Fixed edge-to-edge layout issues in the new manager.
+- Fixed crashes in `invokeSpecial` when decoding the backup method and when `invokeOriginalMethod` is given an unhooked constructor.
 
 ## v2.0.1 (2026-03-31)
 
@@ -203,11 +207,14 @@ Major changes since `v1.9.2`:
 - Improved `system_server` initialization, binder delivery, async retries, and recovery after restarts.
 - Improved logging with rich context information such as UID and PID.
 - Improved multi-user support.
+- Module enablement state and new API scope request block state are now tracked per user. Removed the legacy prompt that warned modules would be disabled when no scope was selected.
 
 ### Fixed
 - Fixed scope backup and restore.
 - Fixed compatibility issues with some apps that bundle their own LSPlant.
-- Fixed `XSharedPreferences` initialization, directory permission, and missing-directory issues.
+- Fixed `XSharedPreferences` initialization, directory permission, and missing-directory issues, and restored the `XSharedPreferences` file watcher and `registerOnSharedPreferenceChangeListener` API.
+- Fixed `libxposed-service` failing to bind the Xposed Service on HyperOS after a module was force-stopped 4 times consecutively.
+- Fixed static scopes not taking effect.
 - Fixed various hook-related crashes and stability issues.
 - Fixed several memory leak issues.
 - Fixed various UI issues including dynamic color, browser launch, search, and icon display.
