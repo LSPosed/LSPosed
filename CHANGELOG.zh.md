@@ -4,16 +4,13 @@
 
 - **最新稳定版：** [GitHub Releases](https://github.com/LSPosed/LSPosed/releases/latest)
 - **滚动 CI 预发布版：** [CI Pre-Release（`ci`）](https://github.com/LSPosed/LSPosed/releases/tag/ci)
-- **发布公告：** [Telegram @LSPosed](https://t.me/LSPosed)
 - **English Version:** [CHANGELOG.md](CHANGELOG.md)
 
-`v2.0.1` 及之后的更新日志同步自官方 Telegram 频道，每个版本均附有公告链接。日期采用 Telegram 公告发布时间对应的 UTC+8 日期。
+日期采用 UTC+8。
 
 ---
 
 ## v2.2.2 (2026-11-29)
-
-*[Telegram 发布消息 #334](https://t.me/LSPosed/334)*
 
 ### 新增
 - 支持在 Android 10 及以上版本通过注入处理 `dex2oat` 包装器
@@ -29,8 +26,6 @@
 - 修复框架在软重启后可能无法正常工作的问题
 
 ## v2.2.1 (2026-10-05)
-
-*[Telegram 发布消息 #330](https://t.me/LSPosed/330)*
 
 > **提示：** 从本次更新开始，安装包使用 XZ 压缩以减小体积，2024 年 8 月后的所有 root 实现均已支持 XZ 压缩方式。
 
@@ -61,8 +56,6 @@
 
 ## v2.2.0 (2026-08-30)
 
-*[Telegram 发布消息 #324](https://t.me/LSPosed/324)*
-
 ### 重要
 - New XSharedPreferences 计划于 2.3.0 正式移除，模块页面已为有兼容风险的模块加入废弃警告。判断逻辑为 legacy 模块声明支持 `nsp` 并存在 `others` 可读的 XML 文件。升级到 `libxposed` 或将 `xposedminversion` 设置为 82 并删除 `xposedsharedprefs` 以移除警告。
 
@@ -84,8 +77,6 @@
 
 ## v2.1.1 (2026-07-24)
 
-*[Telegram 发布消息 #321](https://t.me/LSPosed/321)*
-
 ### 新增
 - 最低支持版本提升至 Android 9（API 28）
 - 高级隐藏功能现可支持 Android 12 及以上
@@ -104,8 +95,6 @@
 - 修复 Markdown 样式在部分页面中显示异常的问题
 
 ## v2.1.0 (2026-06-15)
-
-*[Telegram 发布消息 #318](https://t.me/LSPosed/318)*
 
 ### 新增
 - 实现 `libxposed` API 102
@@ -127,8 +116,6 @@
 
 ## v2.0.4 (2026-06-02)
 
-*[Telegram 发布消息 #317](https://t.me/LSPosed/317)*
-
 ### 新增
 - 提供模块仓库高速 CDN，若不喜欢广告请在设置切换备用 CDN
 - 新增 SystemUI 安全模式
@@ -143,8 +130,6 @@
 - 修复 Markdown WebView 重载处理问题
 
 ## v2.0.3 (2026-05-20)
-
-*[Telegram 发布消息 #314](https://t.me/LSPosed/314)*
 
 ### 重大行为变更
 - Legacy 模块不再允许调用 `libxposed` API；`targetApiVersion ≥ 102` 的模块不再允许调用 Legacy API，API 101 模块不受影响
@@ -166,8 +151,6 @@
 - 移除 32 位 x86 架构支持
 
 ## v2.0.2 (2026-04-23)
-
-*[Telegram 发布消息 #311](https://t.me/LSPosed/311)*
 
 ### 新增
 - 新管理器根据设备状态（如省电模式、性能等级）动态决定是否启用模糊效果
@@ -194,8 +177,6 @@
 - 修复新管理器边到边布局问题
 
 ## v2.0.1 (2026-03-31)
-
-*[Telegram 发布消息 #307](https://t.me/LSPosed/307)*
 
 自 `v1.9.2` 以来的主要更新：
 

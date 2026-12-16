@@ -4,16 +4,13 @@ All notable public changes to **Official LSPosed Framework (`v2.x`)** are docume
 
 - **Latest Stable Releases:** [GitHub Releases](https://github.com/LSPosed/LSPosed/releases/latest)
 - **Rolling CI Pre-Releases:** [CI Pre-Release (`ci`)](https://github.com/LSPosed/LSPosed/releases/tag/ci)
-- **Release Announcements:** [Telegram @LSPosed](https://t.me/LSPosed)
 - **中文版本：** [更新日志](CHANGELOG.zh.md)
 
-Release notes for `v2.0.1` and later are synced from the official Telegram channel; each entry links to its announcement. Dates follow the Telegram announcement timestamps (UTC+8).
+Dates are shown in UTC+8.
 
 ---
 
 ## v2.2.2 (2026-11-29)
-
-*[Telegram announcement #334](https://t.me/LSPosed/334)*
 
 ### Added
 - Added support for managing the `dex2oat` wrapper through injection on Android 10 and later.
@@ -29,8 +26,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 - Fixed an issue that could prevent the framework from working after a soft reboot.
 
 ## v2.2.1 (2026-10-05)
-
-*[Telegram announcement #330](https://t.me/LSPosed/330)*
 
 > **Note:** Starting with this update, installation packages use XZ compression to reduce their size. All root implementations released after August 2024 support XZ compression.
 
@@ -61,8 +56,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 
 ## v2.2.0 (2026-08-30)
 
-*[Telegram announcement #324](https://t.me/LSPosed/324)*
-
 ### Important
 - New XSharedPreferences is scheduled for official removal in version 2.3.0. Deprecation warnings have been added to the module page for modules at risk of compatibility issues. The detection logic identifies legacy modules that declare support for `nsp` and contain an XML file readable by others. To eliminate the warning, upgrade to `libxposed`, or set `xposedminversion` to 82 and remove `xposedsharedprefs`.
 
@@ -84,8 +77,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 
 ## v2.1.1 (2026-07-24)
 
-*[Telegram announcement #321](https://t.me/LSPosed/321)*
-
 ### Added
 - Raised the minimum supported version to Android 9 (API 28).
 - Advanced hiding is now supported on Android 12 and above.
@@ -104,8 +95,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 - Fixed Markdown styles being displayed incorrectly on some pages.
 
 ## v2.1.0 (2026-06-15)
-
-*[Telegram announcement #318](https://t.me/LSPosed/318)*
 
 ### Added
 - Implemented `libxposed` API 102.
@@ -127,8 +116,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 
 ## v2.0.4 (2026-06-02)
 
-*[Telegram announcement #317](https://t.me/LSPosed/317)*
-
 ### Added
 - Provided a high-speed CDN for the module repository. If you dislike ads, please switch to the backup CDN in settings.
 - Added SystemUI safe mode.
@@ -143,8 +130,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 - Fixed Markdown WebView reload handling issues.
 
 ## v2.0.3 (2026-05-20)
-
-*[Telegram announcement #314](https://t.me/LSPosed/314)*
 
 ### Major Behavioral Changes
 - Legacy modules are no longer allowed to call the `libxposed` API; modules with `targetApiVersion ≥ 102` will not be allowed to call the legacy API; API 101 modules are unaffected.
@@ -166,8 +151,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 - Removed support for the 32-bit x86 architecture.
 
 ## v2.0.2 (2026-04-23)
-
-*[Telegram announcement #311](https://t.me/LSPosed/311)*
 
 ### Added
 - Enabled dynamic blur based on device state (e.g. power saving mode, performance class).
@@ -194,8 +177,6 @@ Release notes for `v2.0.1` and later are synced from the official Telegram chann
 - Fixed edge-to-edge layout issues in the new manager.
 
 ## v2.0.1 (2026-03-31)
-
-*[Telegram announcement #307](https://t.me/LSPosed/307)*
 
 Major changes since `v1.9.2`:
 
