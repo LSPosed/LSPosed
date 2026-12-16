@@ -1,0 +1,27 @@
+name: Feature request / 新特性请求
+description: Suggest an idea or improvement for Official LSPosed. / 为官方 LSPosed 提出建议或新特性。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem? / 你的请求是否与某个问题相关？
+      placeholder: Provide a clear and concise description of the problem or use case. / 请清晰准确表述遇到的问题或使用场景。
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like / 描述你期望的解决方案
+      placeholder: Describe what you want to happen. / 请清晰准确描述期望的行为。
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / 其他信息
+      placeholder: Add any other context, references, or screenshots here. / 其他相关信息、参考链接或截图。
+    validations:
+      required: false

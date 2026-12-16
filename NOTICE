@@ -1,0 +1,12 @@
+# Distribution & Source Code Notice
+
+## `docs` Branch & `v2.x` Prebuilt Releases
+
+The `docs` branch of `github.com/LSPosed/LSPosed` serves as the official documentation, issue-tracking, and binary release hub for **LSPosed Framework `v2.x`**.
+
+- Starting with `v2.x`, aside from rovo89's original Xposed code and code authorized by its respective authors, all other prior contributor code has undergone an AI clean-room rewrite and audit. The LSPosed framework core is developed in a private repository and distributed as official prebuilt binaries through [GitHub Releases](https://github.com/LSPosed/LSPosed/releases), [lsposed.zip](https://lsposed.zip), and [Telegram @LSPosed](https://t.me/LSPosed).
+- Official prebuilt release packages are provided as-is for personal use on compatible Android devices. Redistribution of modified or re-signed binaries purporting to be official LSPosed releases is not permitted.
+
+## Archived Open-Source History (`v1.9.2` and Earlier)
+
+The historical open-source codebase of LSPosed up to `v1.9.2` remains preserved on the archived `archive/master` branch and historical release tags (`v1.9.2` and earlier) under the terms of the **GNU General Public License v3.0 (GPLv3)**.

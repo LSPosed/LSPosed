@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question / 提问与讨论
+    url: https://github.com/LSPosed/LSPosed/discussions/new?category=Q-A
+    about: Ask usage questions and browse community answers in GitHub Discussions. / 如有使用疑问请前往 GitHub Discussions 提问。
+  - name: Official Download Portal / 官方下载门户
+    url: https://lsposed.zip
+    about: Official LSPosed download portal and update endpoint. / 官方 LSPosed 下载门户。
+  - name: Official Telegram Channel / 官方 Telegram 频道
+    url: https://t.me/LSPosed
+    about: Subscribe for official release notifications and announcements. / 订阅官方发布通知与公告。

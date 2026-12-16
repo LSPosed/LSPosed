@@ -1,0 +1,126 @@
+name: Bug report / 反馈 Bug
+description: Report errors or unexpected behavior in Official LSPosed. / 反馈官方 LSPosed 的错误或异常行为。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **Official LSPosed**!
+        Please use an **English title** and provide complete device details and logs so we can investigate.
+        **Do not use an AI agent to write or submit this bug report on your behalf.** Fill in all required fields yourself; if you ran preliminary analysis with an AI agent, put it only in the optional section at the bottom.
+        Issues caused by third-party forks are not supported here.
+
+        感谢向**官方 LSPosed** 反馈问题！
+        为便于检索和避免重复反馈，**标题请务必使用英文**，并完整提供设备信息与日志。
+        **不允许由 AI Agent 代写或代提交本 Bug 报告。** 请由本人如实填写各项信息；如果你使用 AI Agent 做了预分析，请仅填在底部的可选分析区。
+        本仓库仅处理官方 LSPosed 问题，不受理第三方 Fork 衍生问题。
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Release channel / 发布通道
+      options:
+        - CI Pre-Release (ci tag)
+        - Stable Release
+    validations:
+      required: true
+
+  - type: input
+    id: lsposed_version
+    attributes:
+      label: LSPosed version / LSPosed 版本
+      description: Do not write "latest". Specify the exact version and build number (e.g. `v2.2.2 (7850)`). / 请勿填写“最新版”，请提供完整版本号与构建号（例如 `v2.2.2 (7850)`）。
+      placeholder: v2.2.2 (7850)
+    validations:
+      required: true
+
+  - type: input
+    id: android_version
+    attributes:
+      label: Android version & ROM / Android 版本与 ROM
+      description: Specify Android version, security patch / QPR, and ROM name. / 请注明 Android 版本、QPR 或系统版本及 ROM 名称。
+      placeholder: Android 18 Beta 1 (Pixel Stock)
+    validations:
+      required: true
+
+  - type: input
+    id: root_zygisk
+    attributes:
+      label: Root solution & Zygisk implementation / Root 方案与 Zygisk 实现
+      description: Specify Magisk / KernelSU / APatch version and which Zygisk implementation is active. / 请填写 Magisk / KernelSU / APatch 版本及所使用的 Zygisk 实现和版本。
+      placeholder: KernelSU vX.Y.Z + Zygisk implementation vA.B.C
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour / 预期行为
+      placeholder: Tell us what should happen. / 正常情况下应该发生什么。
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour / 实际行为
+      placeholder: Tell us what happens instead. / 实际上发生了什么。
+    validations:
+      required: true
+
+  - type: textarea
+    id: xposed_modules
+    attributes:
+      label: Xposed module list / Xposed 模块列表
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_modules
+    attributes:
+      label: Root module list / Root 模块列表
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Checklist / 确认项
+      options:
+        - label: I downloaded Official LSPosed from GitHub Releases, lsposed.zip, or Telegram @LSPosed (not a third-party fork or mirror). / 我确认使用的是官方渠道下载的 LSPosed，而非第三方 Fork 或非官方镜像。
+          required: true
+        - label: I reproduced this issue on the latest CI Pre-Release (`release-log.zip`) with verbose logs enabled. / 我已使用最新 CI 预发布版（`release-log.zip`）并开启详细日志复现了该问题。
+          required: true
+        - label: I wrote this bug report myself (not written or submitted by an AI agent on my behalf). / 我确认本 Bug 报告由本人撰写，而非由 AI Agent 代写或代提交。
+          required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / 日志
+      description: For usage issues, attach the log ZIP exported from LSPosed Manager. For activation issues, attach an Android `bugreport` ZIP. Upload directly to GitHub; external links are not accepted. / 使用问题请直接上传管理器导出的日志压缩包；激活问题请上传 Android `bugreport` 压缩包。禁止使用外链，无日志附件的问题将被关闭。
+      placeholder: Drag and drop your log ZIP here. / 请直接将日志压缩包拖入此处上传。
+    validations:
+      required: true
+
+  - type: textarea
+    id: agent_analysis
+    attributes:
+      label: AI agent pre-analysis (optional) / AI Agent 预分析（可选）
+      description: If you used an AI agent to inspect logs or debug locally (e.g. via `lspctl`), paste its preliminary analysis here. Do not use it to replace your own reproduction steps or logs. / 如果你使用了 AI Agent 协助分析日志或排查问题（如结合 `lspctl`），可将预分析内容粘贴在此处，但不可替代本人填写的复现步骤与原始日志。
+      placeholder: Optional preliminary analysis from your AI agent. / 可选：粘贴你的 AI Agent 预分析内容。
+    validations:
+      required: false
