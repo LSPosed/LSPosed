@@ -53,7 +53,7 @@ Modules written for the original Xposed Framework work on LSPosed, and new modul
 - [libxposed/service](https://github.com/libxposed/service) — framework service interface (`io.github.libxposed:service`)
 - [libxposed/example](https://github.com/libxposed/example) — sample module using the Modern Xposed API
 - [LSPosed Module Repository](https://github.com/Xposed-Modules-Repo) — submit modules to make them downloadable in LSPosed Manager
-- [Changelog](CHANGELOG.md) — `v2.x` release history
+- [Changelog](CHANGELOG.md) / [更新日志](CHANGELOG.zh.md) — `v2.x` release history
 - [Translations](https://github.com/LSPosed/LSPosed_translations) — contribute manager localizations
 
 ## About This Repository

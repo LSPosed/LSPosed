@@ -4,43 +4,248 @@ All notable public changes to **Official LSPosed Framework (`v2.x`)** are docume
 
 - **Latest Stable Releases:** [GitHub Releases](https://github.com/LSPosed/LSPosed/releases/latest)
 - **Rolling CI Pre-Releases:** [CI Pre-Release (`ci`)](https://github.com/LSPosed/LSPosed/releases/tag/ci)
+- **Release Announcements:** [Telegram @LSPosed](https://t.me/LSPosed)
+- **Chinese Version:** [CHANGELOG.zh.md](CHANGELOG.zh.md)
+
+Release notes for `v2.0.1` and later are synced from the official Telegram channel; each entry links to its announcement. Dates follow the Telegram announcement timestamps (UTC+8).
 
 ---
 
 ## v2.2.2 (2026-11-29)
 
-- **Android 17 QPR3 Compatibility:** Adapted to 32-bit `ArtMethod*` layout and `TypedValue` handling changes on Android 17 QPR3.
-- **Hooking & Stability:** Enabled parallel hook registration, improved ELF image loading error handling, fixed `system_server` receiver and boot races across soft restarts, and fixed remaining `XResources` edge cases.
-- **Manager & Localizations:** Fixed parasitic `MainActivity` null task icon and completed multi-locale translation proofreading and coverage updates.
+*Source: [Telegram announcement #334](https://t.me/LSPosed/334)*
 
-## v2.2.1 (2026-10-04)
+### Added
+- Added support for managing the `dex2oat` wrapper through injection on Android 10 and later.
 
-- **Architecture & Toolchain:** Added Android `riscv64` (`RV64`) support and upgraded to Android NDK r30 with flexible 16 KB page size support.
-- **Module Runtime:** Fixed native library loading on `tango32` translator, fixed x86_64 bitness issues, prevented duplicated module DEX loading, and improved `UnsafeUtils` primitive widening conversions.
-- **Safe Mode & Packaging:** Added option to disable safe mode, refined SystemUI crash detection, migrated packaging to XZip, and prepared daemon AOT artifacts before startup.
-- **CLI & Debugging:** Added `lspctl hook-debug` commands (`enable`, `disable`, `dump`) and required developer mode for privileged CLI subcommands.
+### Improved
+- Sped up batch hook registration.
+- Rewrote the ELF symbol parser, making symbol lookups about 1.62× as fast as before.
+
+### Fixed
+- Fixed several compatibility issues on Android 17 QPR3.
+- Fixed a crash that could occur when opening the manager on some Samsung devices running One UI.
+- Fixed an issue that prevented LSPosed from recording logs on some vivo devices.
+- Fixed an issue that could prevent the framework from working after a soft reboot.
+
+## v2.2.1 (2026-10-05)
+
+*Source: [Telegram announcement #330](https://t.me/LSPosed/330)*
+
+> **Note:** Starting with this update, installation packages use XZ compression to reduce their size. All root implementations released after August 2024 support XZ compression.
+
+### Added
+- Restored `riscv64` ABI support.
+- Added support for Android 17 QPR3.
+- Raised the minimum manager version requirement of KernelSU to 1.0.1.
+- Added developer mode and the `lspctl` CLI tool, with support for managing modules, scopes, and more.
+- Added a toggle to disable safe mode.
+- Added a toggle for the swipe-back gesture.
+
+### Improved
+- Significantly optimized call chain performance, with a 27× speedup in hook execution cost.
+- Optimized framework startup and module runtime performance, reducing logging overhead.
+- Optimized safe mode detection to more accurately identify repeated System UI crashes and reduce false triggers.
+- Optimized page transition animations and floating bottom bar interactions, and added support for remembering the expanded state of the side navigation bar.
+- Improved file selection compatibility when restoring backups.
+- Optimized package compression and updated multilingual copy.
+
+### Fixed
+- Fixed a series of UI issues.
+- Fixed framework startup issues on some Honor devices.
+- Fixed runtime and module loading issues in some emulators and 32-bit app compatibility environments.
+- Fixed issues where modules were loaded repeatedly or module information was not updated promptly in some scenarios.
+- Fixed conflicts when some modules coexist, as well as possible failures or crashes during module runtime.
+- Fixed long log processing errors and compatibility issues when extracting some packages.
+- Fixed failures in widening conversions for some primitive types when writing fields with `XposedHelpers`, including `char` to `int`, `long` to `float`, and similar cases.
 
 ## v2.2.0 (2026-08-30)
 
-- **Android 17.2 & OEM Compatibility:** Fixed crash on Android 17.2 Beta 2 and added HyperOS Runtime compatibility.
-- **Resource Hooking:** Refactored resource hooking and XML reference rewriting, including fixes for legacy resource replacement caching.
-- **Modern Xposed API & Hot Reload:** Improved module hot-reload lifecycle, generation retirement, remote preference atomic diffs and subscriptions, and reflection primitive widening in invokers.
-- **Manager & Utilities:** Added log filtering and search, emulated soft reboot support, and improved scope screen synchronization with the backend.
+*Source: [Telegram announcement #324](https://t.me/LSPosed/324)*
 
-## v2.1.1 (2026-07-19)
+### Important
+- New XSharedPreferences is scheduled for official removal in version 2.3.0. Deprecation warnings have been added to the module page for modules at risk of compatibility issues. The detection logic identifies legacy modules that declare support for `nsp` and contain an XML file readable by others. To eliminate the warning, upgrade to `libxposed`, or set `xposedminversion` to 82 and remove `xposedsharedprefs`.
 
-- **Manager:** Redesigned bug report flow with log attachment, added deselect-all action to module scope menus, and improved Markdown rendering in repository details.
-- **Compatibility & Stability:** Updated `IServiceConnection.connected()` handling for Android 17, improved JIT-cache entry point handling on Android 12, and increased daemon socket retry window.
+### Added
+- Added support for injecting into HyperOS Runtime apps (requires a Zygisk implementation compatible with the Zygisk Next API).
+- Handled the `dex2oat` wrapper via injection on Android 17 and above to prevent mount leaks (requires a Zygisk implementation compatible with the Zygisk Next API).
 
-## v2.1.0 (2026-06-14)
+### Improved
+- Improved the stability of module service connections in multi-process apps.
+- Optimized the display of compatibility status and error prompts in the Manager.
 
-- **Minimum Android Version:** Raised minimum supported Android version to **Android 9 (API 28)** (dropped Android 8.1).
-- **Hooking & Runtime:** Cleared stale native entry points properly, refactored JNI global reference management, and improved system server / SystemUI safe-mode thresholds.
+### Fixed
+- Fixed an issue where resource hook XML rewriting had been failing for an extended period.
+- Fixed an issue where a status exception might occur after a module hot reload failed.
+- Fixed issues with hook chain calls and parameter type conversions.
+- Fixed the sorting of the system framework within the module scope.
+- Fixed an issue where the safe mode count was not reset after a normal startup.
+- Fixed memory leaks related to DEX obfuscation and module services.
 
-## v2.0.1 – v2.0.4 (2026-03-31 – 2026-06-01)
+## v2.1.1 (2026-07-24)
 
-- **Manager & Multi-User:** Improved backup/restore with `userId` support, deep-link handling, log parsing, and UI polish across MD3 and Miuix styles.
-- **Stability:** Fixed module APK parsing/validation edge cases and updated official update metadata endpoints.
+*Source: [Telegram announcement #321](https://t.me/LSPosed/321)*
+
+### Added
+- Raised the minimum supported version to Android 9 (API 28).
+- Advanced hiding is now supported on Android 12 and above.
+- Added an option to clear all selected scope apps at once.
+
+### Improved
+- Optimized the System UI detection threshold in safe mode.
+- Restored the module count badge in the manager.
+- Improved the error report submission process.
+
+### Fixed
+- Fixed an issue that could prevent the daemon from starting in some cases.
+- Fixed the behavior of the `XposedHelpers.findField` API.
+- Fixed service connection incompatibility on Android 17.
+- Fixed incorrect popup menu layering on the module details page.
+- Fixed Markdown styles being displayed incorrectly on some pages.
+
+## v2.1.0 (2026-06-15)
+
+*Source: [Telegram announcement #318](https://t.me/LSPosed/318)*
+
+### Added
+- Implemented `libxposed` API 102.
+- Adapted for Android 17 QPR1 Beta 4.
+
+### Maintenance
+- Postponed the planned deprecation of New XSharedPreferences in version 2.1.0 to 2.2.0. We strongly recommend migrating legacy modules to `libxposed` as soon as possible.
+
+### Improved
+- Significantly improved the performance of hooked methods.
+- Optimized the logic for invalidating inline hooks.
+- Optimized the mount logic of the dex optimizer wrapper.
+- Optimized a range of UI experiences.
+
+### Fixed
+- Fixed abnormal behavior of `XposedBridge.unhookMethod`.
+- Fixed a global detection point.
+- Fixed accessibility issues such as TalkBack repeating text and failing to read checked items.
+
+## v2.0.4 (2026-06-02)
+
+*Source: [Telegram announcement #317](https://t.me/LSPosed/317)*
+
+### Added
+- Provided a high-speed CDN for the module repository. If you dislike ads, please switch to the backup CDN in settings.
+- Added SystemUI safe mode.
+
+### Improved
+- Enhanced hook compatibility and performance.
+- Improved homepage device name recognition.
+
+### Fixed
+- Fixed Android 17 QPR1 Beta 3 crash issues.
+- Fixed a series of M3E theme-related issues.
+- Fixed Markdown WebView reload handling issues.
+
+## v2.0.3 (2026-05-20)
+
+*Source: [Telegram announcement #314](https://t.me/LSPosed/314)*
+
+### Major Behavioral Changes
+- Legacy modules are no longer allowed to call the `libxposed` API; modules with `targetApiVersion ≥ 102` will not be allowed to call the legacy API; API 101 modules are unaffected.
+
+### New Features
+- Introduced a Material 3 Expressive style manager.
+- Enhanced theme-related settings to support dynamic color schemes and dark mode, and improved the display of cards, menus, bottom navigation, and dialogs.
+
+### Improvements
+- Improved log display and error logging; the parsed view now correctly displays excessively long error stacks without fragmentation.
+- Attempted to improve hook performance.
+
+### Fixes
+- Fixed an issue where scope recommendations were displayed incorrectly in some legacy modules.
+- Fixed several issues with `libxposed` API implementations.
+
+### Removals
+- Removed the old MD3 manager.
+- Removed support for the 32-bit x86 architecture.
+
+## v2.0.2 (2026-04-23)
+
+*Source: [Telegram announcement #311](https://t.me/LSPosed/311)*
+
+### Added
+- Enabled dynamic blur based on device state (e.g. power saving mode, performance class).
+- Added collapsing for long module descriptions.
+- Added a tapjacking mitigation toggle and hint.
+- Hid the "install to other user" option when the module is already installed.
+
+### Improved
+- Reduced per-method callback count to limit crash propagation caused by faulty modules.
+- Ensured the Xposed service is re-delivered after module updates.
+- Sent the binder to the daemon earlier during system boot to reduce initialization race conditions.
+- Removed the need to force stop when switching manager.
+- Updated LSPlant to fix various injection and hooking issues.
+- Updated MIUIX to address known issues.
+- Optimized memory usage during manager startup and repository loading for low-RAM devices.
+
+### Fixed
+- Fixed incorrect "install to user" behavior in the new manager.
+- Fixed module configuration not being removed on uninstall.
+- Fixed rare cases where hooks were not updated after a module upgrade (for example, when force-stopping the target app immediately after the update).
+- Fixed native API loading timing for the new API.
+- Fixed excessive memory usage during manager startup and repository loading.
+- Fixed search results being obscured by the bottom bar (window inset handling).
+- Fixed edge-to-edge layout issues in the new manager.
+
+## v2.0.1 (2026-03-31)
+
+*Source: [Telegram announcement #307](https://t.me/LSPosed/307)*
+
+Major changes since `v1.9.2`:
+
+### Added
+- Added support for Android 8.1 through Android 17 Beta 3.
+- Added full support for `libxposed` API 101.
+- Added a new MIUIX-based Manager and enabled it by default.
+- Added per-app restore inline hooks support.
+- Added API call protection for `libxposed`-related classes.
+- Added safe mode.
+- Added `action.sh` support, including opening the Manager from `action.sh`.
+- Refactored the `dex2oat` wrapper, with support for recompiling the system framework on Android 12+.
+- Added 16K page size support.
+- Added support for injecting processes that use a custom system resolver.
+- Added support for resetting scope request settings.
+- Added support for forwarding logs to the daemon process.
+
+### Improved
+- Significantly improved hiding for injected apps.
+- Adapted to reflection restrictions and system behavior changes on newer Android versions.
+- Improved package and module parsing logic.
+- Improved communication between the manager and the service, with faster startup.
+- Improved compatibility for `LoadedApk` handling, class initializer hooks, and native hooks.
+- Improved `system_server` initialization, binder delivery, async retries, and recovery after restarts.
+- Improved logging with rich context information such as UID and PID.
+- Improved multi-user support.
+
+### Fixed
+- Fixed scope backup and restore.
+- Fixed compatibility issues with some apps that bundle their own LSPlant.
+- Fixed `XSharedPreferences` initialization, directory permission, and missing-directory issues.
+- Fixed various hook-related crashes and stability issues.
+- Fixed several memory leak issues.
+- Fixed various UI issues including dynamic color, browser launch, search, and icon display.
+- Fixed multiple compatibility issues on some OEM ROMs.
+- Fixed multi-user issues, stale config after uninstall, and restore inconsistencies.
+- Fixed state recovery after `system_server` restarts.
+- Fixed directory permission errors and config migration issues.
+- Fixed several issues in log parsing and packaging.
+- Fixed cases where `RemoteFile` could become unreadable after reboot.
+
+### Removed
+- Removed desktop shortcuts; the Manager can now be opened via notification, dialer code, or `action.sh`.
+- Removed Riru support.
+- Removed support for `libxposed` API version 100.
+
+### Major Behavioral Changes
+- Modules based on `libxposed` API 100 are no longer supported. Modules based on the rovo89 Xposed API are not affected.
+- Some modules hardcode stack depth when inspecting the call stack, such as AnyWebView. In chain-of-responsibility mode, the call stack becomes deeper and may exceed the range expected by those modules, which can cause functionality issues. This is a module issue; please report it to the module author.
+- Some modules attempt to detect the framework implementation through unsupported methods such as call stack inspection, such as XChat. This may conflict with the framework and cause functionality issues. This is a module issue; please report it to the module author.
 
 ## v2.0.0 (2026-03-17)
 
