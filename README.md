@@ -24,7 +24,7 @@ A Zygisk module providing an ART hooking framework powered by [LSPlant](https://
 Official builds are distributed only through:
 
 - **Stable releases:** [GitHub Releases](https://github.com/LSPosed/LSPosed/releases/latest) or [lsposed.zip](https://lsposed.zip)
-- **CI pre-releases:** [GitHub `ci` pre-release](https://github.com/LSPosed/LSPosed/releases/tag/ci) (automated builds for testing)
+- **CI pre-releases:** [GitHub Releases (`ci-*` pre-release)](https://github.com/LSPosed/LSPosed/releases) (automated builds for testing)
 - **CI historical builds:** [@LSPosedArchives](https://t.me/LSPosedArchives)
 
 Use `LSPosed-v*-release.zip` for daily use. Only install `LSPosed-v*-release-log.zip` when collecting verbose logs for a bug report.

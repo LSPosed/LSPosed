@@ -20,7 +20,7 @@ body:
     attributes:
       label: Release channel / 发布通道
       options:
-        - CI Pre-Release (ci tag)
+        - CI Pre-Release (ci-* tag)
         - Stable Release
     validations:
       required: true

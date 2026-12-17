@@ -3,7 +3,7 @@
 **Official LSPosed Framework（`v2.x`）** 的所有重要公开变更均记录于本文件。
 
 - **最新稳定版：** [GitHub Releases](https://github.com/LSPosed/LSPosed/releases/latest)
-- **滚动 CI 预发布版：** [CI Pre-Release（`ci`）](https://github.com/LSPosed/LSPosed/releases/tag/ci)
+- **滚动 CI 预发布版：** [GitHub Releases（`ci-*`）](https://github.com/LSPosed/LSPosed/releases)
 - **English Version:** [CHANGELOG.md](CHANGELOG.md)
 
 日期采用 UTC+8。
