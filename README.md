@@ -14,7 +14,7 @@ A Zygisk module providing an ART hooking framework powered by [LSPlant](https://
 
 | | Supported |
 | --- | --- |
-| **Android** | Android 9 – 18 Beta 1 (API 28–38) |
+| **Android** | Android 9 – 18 Beta 2 (API 28–38) |
 | **Root** | Magisk, KernelSU, or APatch (with Zygisk enabled) |
 | **ABIs** | `arm64-v8a`, `armeabi-v7a`, `x86_64`, `riscv64` |
 | **Module APIs** | Modern Xposed API (`libxposed` API 102) and legacy Xposed API |
