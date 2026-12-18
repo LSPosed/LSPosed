@@ -25,7 +25,7 @@ Dates are shown in UTC+8.
 
 ### Fixed
 - Fixed an issue where the Parasite Manager might not open correctly when restored from recent tasks.
-- Fixed an issue where the Parasite Manager would unexpectedly exit when closing system dialogs.
+- Fixed an issue where the Parasite Manager could be reclaimed by the system and exit unexpectedly when the Manager loses focus.
 - Fixed an issue where hot-reloading modules might cause the app to crash.
 - Fixed an issue where module descriptions could not be expanded correctly under both themes.
 - Fixed an issue where the context menu was empty upon the first long press under the MIUI theme.
