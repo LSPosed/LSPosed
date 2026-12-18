@@ -10,6 +10,26 @@ Dates are shown in UTC+8.
 
 ---
 
+## v2.2.3 (2026-12-18)
+
+### Added
+- Support for Android 18 Beta 2.
+- Added a toggle for displaying badge icons on the navigation bar.
+- Added a side navigation bar for large screens, with expand and collapse functionality.
+
+### Improved
+- A series of visual and interactive improvements.
+- MIUI theme switched to HyperOS 4 style.
+- Lowered the threshold for consecutive crashes that trigger safe mode in the system interface.
+- Optimized hook performance and operational stability.
+
+### Fixed
+- Fixed an issue where the Parasite Manager might not open correctly when restored from recent tasks.
+- Fixed an issue where the Parasite Manager would unexpectedly exit when closing system dialogs.
+- Fixed an issue where hot-reloading modules might cause the app to crash.
+- Fixed an issue where module descriptions could not be expanded correctly under both themes.
+- Fixed an issue where the context menu was empty upon the first long press under the MIUI theme.
+
 ## v2.2.2 (2026-11-29)
 
 ### Added
